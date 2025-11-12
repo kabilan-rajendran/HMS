@@ -1,0 +1,138 @@
+// Prisma schema for SQLite
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  role         String // ADMIN | DOCTOR | PHARMACY | BILLING | PATIENT
+  createdAt    DateTime @default(now())
+
+  patients  Patient[]
+  doctor    Doctor?
+  auditLogs AuditLog[]
+}
+
+model Patient {
+  id            Int      @id @default(autoincrement())
+  userId        Int?
+  user          User?    @relation(fields: [userId], references: [id])
+  name          String
+  dob           DateTime
+  phone         String
+  email         String
+  insuranceJson String?
+
+  appointments  Appointment[]
+  encounters    Encounter[]
+  prescriptions Prescription[]
+  invoices      Invoice[]
+}
+
+model Doctor {
+  id         Int    @id @default(autoincrement())
+  userId     Int?   @unique
+  user       User?  @relation(fields: [userId], references: [id])
+  name       String
+  department String
+  specialty  String
+
+  availabilities Availability[]
+  appointments   Appointment[]
+  encounters     Encounter[]
+  prescriptions  Prescription[]
+}
+
+model Availability {
+  id          Int    @id @default(autoincrement())
+  doctorId    Int
+  doctor      Doctor @relation(fields: [doctorId], references: [id])
+  dayOfWeek   Int // 0-6 (Sun-Sat)
+  startTime   String
+  endTime     String
+  slotMinutes Int
+}
+
+model Appointment {
+  id            Int      @id @default(autoincrement())
+  patientId     Int
+  doctorId      Int
+  patient       Patient  @relation(fields: [patientId], references: [id])
+  doctor        Doctor   @relation(fields: [doctorId], references: [id])
+  startDateTime DateTime
+  endDateTime   DateTime
+  status        String // BOOKED | CANCELLED | COMPLETED
+  notes         String?
+}
+
+model Encounter {
+  id         Int      @id @default(autoincrement())
+  patientId  Int
+  doctorId   Int
+  patient    Patient  @relation(fields: [patientId], references: [id])
+  doctor     Doctor   @relation(fields: [doctorId], references: [id])
+  date       DateTime
+  vitalsJson String?
+  notes      String
+  staffOnly  Boolean
+  filePath   String?
+}
+
+model Prescription {
+  id        Int      @id @default(autoincrement())
+  patientId Int
+  doctorId  Int
+  patient   Patient  @relation(fields: [patientId], references: [id])
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+  itemsJson String
+  status    String // DRAFT | SIGNED | SENT | FULFILLED
+  createdAt DateTime @default(now())
+}
+
+model Inventory {
+  id           Int      @id @default(autoincrement())
+  drugName     String
+  strength     String
+  form         String
+  lot          String
+  expiry       DateTime
+  qtyOnHand    Int
+  reorderLevel Int
+}
+
+model Invoice {
+  id        Int      @id @default(autoincrement())
+  patientId Int
+  patient   Patient  @relation(fields: [patientId], references: [id])
+  itemsJson String
+  subtotal  Float
+  tax       Float
+  total     Float
+  status    String // DRAFT | SENT | PAID | VOID
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id          Int      @id @default(autoincrement())
+  type        String
+  payloadJson String
+  delivered   Boolean
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  actorUserId Int?
+  actorUser   User?    @relation(fields: [actorUserId], references: [id])
+  action      String
+  metaJson    String
+  createdAt   DateTime @default(now())
+}

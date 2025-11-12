@@ -1,0 +1,110 @@
+
+> hms-api@0.1.0 dev
+> tsx watch src/index.ts
+
+node:events:502
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::4000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/node_modules/express/lib/application.js:635:24)
+    at <anonymous> (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/src/index.ts:56:5)
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1944:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -48,
+  syscall: 'listen',
+  address: '::',
+  port: 4000
+}
+
+Node.js v20.19.5
+1:36:47 pm [tsx] change in ./src/routes/appointments.ts Rerunning...
+c1:36:48 pm [tsx] change in ./src/services/scheduling.ts Restarting...
+cnode:events:502
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::4000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/node_modules/express/lib/application.js:635:24)
+    at <anonymous> (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/src/index.ts:56:5)
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1944:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -48,
+  syscall: 'listen',
+  address: '::',
+  port: 4000
+}
+
+Node.js v20.19.5
+1:36:51 pm [tsx] change in ./src/routes/appointments.ts Rerunning...
+cAPI listening on http://localhost:4000
+1:36:54 pm [tsx] change in ./src/services/scheduling.ts Restarting...
+cAPI listening on http://localhost:4000
+1:36:55 pm [tsx] change in ./src/routes/encounters.ts Restarting...
+cnode:events:502
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::4000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/node_modules/express/lib/application.js:635:24)
+    at <anonymous> (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/src/index.ts:56:5)
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1944:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -48,
+  syscall: 'listen',
+  address: '::',
+  port: 4000
+}
+
+Node.js v20.19.5
+1:37:01 pm [tsx] change in ./src/routes/prescriptions.ts Rerunning...
+cnode:events:502
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::4000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/node_modules/express/lib/application.js:635:24)
+    at <anonymous> (/Users/kabilsmac/Desktop/UTA/Third_sem/SE/HMS/api/src/index.ts:56:5)
+    at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1944:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -48,
+  syscall: 'listen',
+  address: '::',
+  port: 4000
+}
+
+Node.js v20.19.5
+1:37:08 pm [tsx] change in ./src/routes/invoices.ts Rerunning...
+cAPI listening on http://localhost:4000
